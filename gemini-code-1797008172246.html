@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo – Cambio de Sector y Privacidad</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- NAVEGACIÓN UNIFICADA (30% Azul Marino) -->
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" aria-hidden="true">CE</span>
+      <span>Conecta Empleo</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación de segmentos">
+      <a href="index.html">1. Explorar (Estudiantes)</a>
+      <a href="profesionales.html">2. Comparar y Mejorar (Profesionales)</a>
+      <a href="cambio-sector.html" class="active" aria-current="page">3. Cambio de Sector y Perfil</a>
+    </nav>
+
+    <div class="user-badge">
+      <span>Paleta 60-30-10</span>
+      <span class="avatar" title="Mi Perfil">A</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="segment-banner">
+      <span><strong>Segmento 3:</strong> Personas interesadas en cambiar de sector laboral</span>
+      <span class="ai-badge">IA activa: Mapeo de habilidades transferibles y autocompletado</span>
+    </div>
+
+    <section class="page-header">
+      <h1>Explorar otros sectores con tus habilidades y gestionar privacidad</h1>
+      <p>Identifica roles compatibles en nuevas industrias, revisa formularios prellenados desde tu CV y controla quién accede a tus datos.</p>
+    </section>
+
+    <!-- FILTRO POR SECTOR Y HABILIDADES ACTUALES -->
+    <section class="filters-bar" aria-label="Filtro de reconversión laboral">
+      <div class="filter-group">
+        <label for="sector-select">Explorar Sector Destino</label>
+        <select id="sector-select" onchange="cambiarSector()">
+          <option value="Minería" selected>Sector: Minería</option>
+          <option value="Tecnología">Sector: Tecnología</option>
+          <option value="Energía">Sector: Energía y Sostenibilidad</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="hab-toggle">Filtrar por mis habilidades actuales</label>
+        <button type="button" id="hab-toggle" class="btn-primary" onclick="toggleHabilidades()">
+          Mis habilidades: [Activo ✓]
+        </button>
+      </div>
+    </section>
+
+    <div class="two-col-layout">
+      <!-- IZQUIERDA: Roles compatibles + Formulario autocompletado por IA -->
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <article class="job-card">
+          <div>
+            <div class="card-top">
+              <div>
+                <h2 class="job-title" id="rol-titulo">Analista de Logística y Operaciones – Minería</h2>
+                <p class="company-name">Compañía Minera del Sur · Arequipa / Híbrido</p>
+              </div>
+              <span class="tag tag-match">86% compatible</span>
+            </div>
+            <p style="margin-top: 0.6rem; font-size: 0.9rem;">
+              <strong>Habilidades transferibles detectadas:</strong> Gestión de inventarios, Excel avanzado y coordinación con proveedores.
+            </p>
+          </div>
+          <div class="tags-row">
+            <span class="tag" id="tag-sector">Sector: Minería</span>
+            <span class="tag">Reconversión asistida</span>
+          </div>
+        </article>
+
+        <!-- Formulario con Autocompletado IA editable -->
+        <section class="panel-box" aria-labelledby="titulo-form">
+          <h2 id="titulo-form">
+            <span>Formulario de postulación rápida</span>
+            <span class="ai-badge">Llenado automático por IA</span>
+          </h2>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.8rem;">
+            Reutilizamos los datos de tu CV cargado. Revisa, edita si deseas y confirma antes de enviar.
+          </p>
+
+          <form onsubmit="confirmarEnvio(event)">
+            <div class="form-field">
+              <label for="inp-nombre">
+                <span>Nombre completo</span>
+                <button type="button" class="btn-ghost" onclick="habilitarEdicion('inp-nombre')">✎ Editar</button>
+              </label>
+              <input id="inp-nombre" type="text" value="Arturo Mendoza" readonly>
+            </div>
+
+            <div class="form-field">
+              <label for="inp-hab">
+                <span>Habilidades transferibles extraídas</span>
+                <button type="button" class="btn-ghost" onclick="habilitarEdicion('inp-hab')">✎ Editar</button>
+              </label>
+              <input id="inp-hab" type="text" value="Gestión operativa, Excel, Atención a clientes" readonly>
+            </div>
+
+            <div class="form-field">
+              <label for="inp-exp">
+                <span>Experiencia total</span>
+                <button type="button" class="btn-ghost" onclick="habilitarEdicion('inp-exp')">✎ Editar</button>
+              </label>
+              <input id="inp-exp" type="text" value="2 años en operaciones comerciales" readonly>
+            </div>
+
+            <div class="form-field">
+              <label for="inp-disp">
+                <span>Disponibilidad de traslado (Único campo nuevo)</span>
+              </label>
+              <input id="inp-disp" type="text" placeholder="Ej. Disponibilidad inmediata" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Confirmar y enviar postulación</button>
+            <p id="form-feedback" role="status" class="status-banner" hidden></p>
+          </form>
+        </section>
+      </div>
+
+      <!-- DERECHA: Mi Perfil -> Configurar Privacidad y Acceso -->
+      <aside class="panel-box" aria-labelledby="titulo-privacidad">
+        <h2 id="titulo-privacidad">
+          <span>Mi Perfil · Privacidad y acceso</span>
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          Tú decides exactamente quién puede visualizar tus documentos académicos, antecedentes y usar tu CV.
+        </p>
+
+        <div class="privacy-row">
+          <div>
+            <strong>Mostrar mis datos personales</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Visible solo para empresas verificadas a las que postules.</p>
+          </div>
+          <input type="checkbox" class="switch-toggle" checked aria-label="Mostrar mis datos personales" onchange="actualizarPrivacidad()">
+        </div>
+
+        <div class="privacy-row">
+          <div>
+            <strong>Compartir mi CV y certificados</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Permite descarga directa de tus documentos académicos.</p>
+          </div>
+          <input type="checkbox" class="switch-toggle" checked aria-label="Compartir mi CV" onchange="actualizarPrivacidad()">
+        </div>
+
+        <div class="privacy-row" style="border-bottom: none;">
+          <div>
+            <strong>Permitir a la IA usar mi CV</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Autoriza el autocompletado y búsqueda de roles afines.</p>
+          </div>
+          <input type="checkbox" class="switch-toggle" checked aria-label="Permitir a la IA usar mi CV" onchange="actualizarPrivacidad()">
+        </div>
+
+        <p id="priv-status" role="status" class="status-banner" style="margin-top: 0.5rem;">
+          ✓ Preferencias de privacidad guardadas y bajo tu control.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    let habilidadesActivas = true;
+
+    function toggleHabilidades() {
+      habilidadesActivas = !habilidadesActivas;
+      const btn = document.getElementById("hab-toggle");
+      btn.textContent = habilidadesActivas ? "Mis habilidades: [Activo ✓]" : "Mis habilidades: [Inactivo]";
+      btn.className = habilidadesActivas ? "btn-primary" : "btn-secondary";
+    }
+
+    function cambiarSector() {
+      const sector = document.getElementById("sector-select").value;
+      document.getElementById("tag-sector").textContent = "Sector: " + sector;
+      document.getElementById("rol-titulo").textContent = `Analista de Operaciones y Procesos – ${sector}`;
+    }
+
+    function habilitarEdicion(inputId) {
+      const input = document.getElementById(inputId);
+      input.removeAttribute("readonly");
+      input.focus();
+    }
+
+    function confirmarEnvio(e) {
+      e.preventDefault();
+      const fb = document.getElementById("form-feedback");
+      fb.hidden = false;
+      fb.textContent = "✓ Postulación registrada correctamente con tus datos verificados.";
+    }
+
+    function actualizarPrivacidad() {
+      const st = document.getElementById("priv-status");
+      st.textContent = "✓ Permisos de acceso actualizados al instante.";
+    }
+  </script>
+</body>
+</html>
