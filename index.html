@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo – Prototipo Interactivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- NAVEGACIÓN UNIFICADA ENTRE LAS 3 PANTALLAS -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">CE</span>
+      <span>Conecta Empleo</span>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación de segmentos">
+      <button type="button" class="nav-tab active" onclick="cambiarVista('vista-1', this)">1. Explorar (Estudiantes)</button>
+      <button type="button" class="nav-tab" onclick="cambiarVista('vista-2', this)">2. Comparar y Mejorar (Profesionales)</button>
+      <button type="button" class="nav-tab" onclick="cambiarVista('vista-3', this)">3. Cambio de Sector y Perfil</button>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem;">
+      <span>Paleta 60-30-10</span>
+      <span class="avatar" title="Usuario activo">A</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =====================================================
+         PANTALLA 1: ESTUDIANTES UNIVERSITARIOS SIN EXPERIENCIA
+         ===================================================== -->
+    <section id="vista-1" class="view-section">
+      <div class="segment-banner">
+        <span><strong>Segmento 1:</strong> Estudiantes universitarios sin experiencia</span>
+        <span class="ai-badge">IA activa: Glosario contextual de términos técnicos</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Explorar oportunidades de empleo</h1>
+        <p>Filtra convocatorias acordes a tu nivel inicial, guarda ofertas con alerta de cierre y toca los términos subrayados para traducirlos.</p>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label for="f-exp">Experiencia</label>
+          <select id="f-exp" onchange="filtrarOfertas()">
+            <option value="todas">Todas</option>
+            <option value="Sin experiencia" selected>Sin experiencia</option>
+            <option value="Prácticas">Prácticas preprofesionales</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-ubi">Ubicación</label>
+          <select id="f-ubi" onchange="filtrarOfertas()">
+            <option value="todas">Todas</option>
+            <option value="Lima">Lima</option>
+            <option value="Remoto">Remoto</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-hor">Horario</label>
+          <select id="f-hor">
+            <option>Part-time (20h)</option>
+            <option>Flexible estudiantes</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-pago">Pago</label>
+          <select id="f-pago">
+            <option>S/ 1,025 – S/ 1,500</option>
+            <option>Subvención formativa</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="filtrarOfertas()">Aplicar filtros</button>
+      </div>
+
+      <p id="alerta-estado" role="status" class="status-banner" hidden></p>
+
+      <div class="cards-grid">
+        <article class="job-card" data-exp="Sin experiencia" data-ubi="Lima">
+          <div>
+            <div class="card-top">
+              <div>
+                <h2 class="job-title">Practicante de Soporte TI</h2>
+                <p class="company-name">TechAndes Perú · Lima</p>
+              </div>
+              <button type="button" class="save-btn" aria-label="Guardar oferta" onclick="toggleGuardar(this, 'Practicante de Soporte TI')">♡</button>
+            </div>
+            <p style="margin-top:0.7rem; font-size:0.92rem;">
+              Apoyo en atención de incidencias, documentación técnica y consultas básicas en
+              <button type="button" class="tech-term" onclick="toggleTooltip('tip-sql')">SQL</button>.
+            </p>
+            <div id="tip-sql" class="tooltip-popover" hidden>
+              <span class="ai-badge">Explicación generada por IA</span>
+              <p style="margin-top:0.4rem;"><strong>SQL:</strong> Lenguaje sencillo para consultar y organizar datos en tablas (como un Excel avanzado).</p>
+              <div class="tooltip-controls">
+                <button type="button" onclick="verOriginal('tip-sql', 'Conocimiento básico de consultas SELECT y JOIN en bases de datos relacionales.')">Ver original</button>
+                <button type="button" onclick="toggleTooltip('tip-sql')">Cerrar ✕</button>
+              </div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag">Sin experiencia</span>
+            <span class="tag">Lima</span>
+            <span class="tag tag-deadline">⏰ Cierra en 2 días</span>
+          </div>
+        </article>
+
+        <article class="job-card" data-exp="Sin experiencia" data-ubi="Remoto">
+          <div>
+            <div class="card-top">
+              <div>
+                <h2 class="job-title">Asistente Junior de Proyectos</h2>
+                <p class="company-name">InnovaDigital · Remoto</p>
+              </div>
+              <button type="button" class="save-btn" aria-label="Guardar oferta" onclick="toggleGuardar(this, 'Asistente Junior de Proyectos')">♡</button>
+            </div>
+            <p style="margin-top:0.7rem; font-size:0.92rem;">
+              Seguimiento de tableros de tareas bajo marco de trabajo
+              <button type="button" class="tech-term" onclick="toggleTooltip('tip-scrum')">Scrum</button>
+              y coordinación con equipos.
+            </p>
+            <div id="tip-scrum" class="tooltip-popover" hidden>
+              <span class="ai-badge">Explicación generada por IA</span>
+              <p style="margin-top:0.4rem;"><strong>Scrum:</strong> Forma de organizar proyectos en equipo dividiendo el trabajo en entregas cortas de 1 a 2 semanas.</p>
+              <div class="tooltip-controls">
+                <button type="button" onclick="verOriginal('tip-scrum', 'Familiaridad con ceremonias ágiles y tableros Kanban/Scrum.')">Ver original</button>
+                <button type="button" onclick="toggleTooltip('tip-scrum')">Cerrar ✕</button>
+              </div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag">Sin experiencia</span>
+            <span class="tag">Remoto</span>
+            <span class="tag tag-deadline">⏰ Cierra en 4 días</span>
+          </div>
+        </article>
+
+        <article class="job-card" data-exp="Prácticas" data-ubi="Lima">
+          <div>
+            <div class="card-top">
+              <div>
+                <h2 class="job-title">Practicante de Análisis Comercial</h2>
+                <p class="company-name">Grupo Financiero Sur · Lima</p>
+              </div>
+              <button type="button" class="save-btn" aria-label="Guardar oferta" onclick="toggleGuardar(this, 'Practicante de Análisis Comercial')">♡</button>
+            </div>
+            <p style="margin-top:0.7rem; font-size:0.92rem;">
+              Elaboración de reportes semanales de ventas y seguimiento de
+              <button type="button" class="tech-term" onclick="toggleTooltip('tip-kpi')">KPIs</button>
+              comerciales.
+            </p>
+            <div id="tip-kpi" class="tooltip-popover" hidden>
+              <span class="ai-badge">Explicación generada por IA</span>
+              <p style="margin-top:0.4rem;"><strong>KPIs:</strong> Indicadores clave que miden si se están cumpliendo las metas (ej. ventas por mes).</p>
+              <div class="tooltip-controls">
+                <button type="button" onclick="verOriginal('tip-kpi', 'Manejo de indicadores de gestión comercial en Excel.')">Ver original</button>
+                <button type="button" onclick="toggleTooltip('tip-kpi')">Cerrar ✕</button>
+              </div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag">Prácticas</span>
+            <span class="tag">Lima</span>
+            <span class="tag">Part-time</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PANTALLA 2: PROFESIONALES CON EXPERIENCIA
+         ===================================================== -->
+    <section id="vista-2" class="view-section" hidden>
+      <div class="segment-banner">
+        <span><strong>Segmento 2:</strong> Profesionales con experiencia</span>
+        <span class="ai-badge">IA activa: Recomendador de mejora de capacidades</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Explorar, comparar requisitos y mejorar capacidades</h1>
+        <p>Verifica los requisitos indispensables antes de postular, compara condiciones clave lado a lado y revisa rutas de crecimiento.</p>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="panel-box">
+          <h2>
+            <span>Comparador y Requisitos Indispensables</span>
+            <button type="button" class="btn-primary" onclick="alternarComparador()">Comparar ofertas (2)</button>
+          </h2>
+
+          <div style="background:var(--bg-surface); padding:0.9rem; border-radius:8px; border:1px solid var(--border-color);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Trabaja en Interbank · Product Owner Senior</strong>
+              <span class="tag">Antes de postular</span>
+            </div>
+            <ul class="req-list">
+              <li class="req-item">
+                <span>1. Bachiller en Ingeniería o Administración</span>
+                <span class="req-ok">✓ Cumples</span>
+              </li>
+              <li class="req-item">
+                <span>2. 3+ años liderando equipos ágiles</span>
+                <span class="req-ok">✓ Cumples (4 años)</span>
+              </li>
+              <li class="req-item">
+                <span>3. Inglés avanzado certificado (Indispensable)</span>
+                <span class="req-warn">⚠ Requisito excluyente</span>
+              </li>
+            </ul>
+            <button type="button" class="btn-secondary" onclick="alert('Requisitos verificados. Postulación habilitada.')">Continuar a postulación</button>
+          </div>
+
+          <div id="tabla-comparativa" style="margin-top:1.2rem;">
+            <h3 style="font-size:1rem; color:var(--navy-secondary); margin-bottom:0.4rem;">Comparación lado a lado</h3>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Criterio</th>
+                  <th>Opción A: Interbank</th>
+                  <th>Opción B: BCP Digital</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Remuneración</strong></td><td>S/ 8,500 + bono</td><td>S/ 9,200 fijo</td></tr>
+                <tr><td><strong>Modalidad</strong></td><td>Híbrido (2 días)</td><td>100% Remoto</td></tr>
+                <tr><td><strong>Ubicación</strong></td><td>San Isidro, Lima</td><td>Remoto Perú</td></tr>
+                <tr><td><strong>Beneficios</strong></td><td>EPS 100% + utilidad</td><td>EPS 80% + días libres</td></tr>
+                <tr><td><strong>Crecimiento</strong></td><td>Chapter Lead</td><td>Mentoría ejecutiva</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel-box">
+          <h2>
+            <span>Mejora tus capacidades laborales</span>
+            <span class="ai-badge">✦ Sugerido por IA</span>
+          </h2>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">
+            Para acceder a puestos de mayor jerarquía, el sistema identificó estas brechas:
+          </p>
+
+          <div id="rec-ia-1" style="border:1px solid var(--border-color); border-radius:8px; padding:0.85rem; margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Certificación Product Analytics</strong>
+              <span class="tag tag-match">+28% empleabilidad</span>
+            </div>
+            <p id="explicacion-ia" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.4rem;">
+              Te acerca a roles Senior de Producto que exigen decisiones basadas en métricas.
+            </p>
+            <div style="display:flex; gap:0.5rem; margin-top:0.65rem; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem;">Elegir ruta</button>
+              <button type="button" class="btn-ghost" onclick="mostrarCriterioIA()">¿Por qué se recomienda?</button>
+              <button type="button" class="btn-ghost" onclick="descartarRec('rec-ia-1')">Descartar</button>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-color); padding-top:0.85rem;">
+            <strong style="font-size:0.92rem; color:var(--navy-secondary);">Mira más opciones</strong>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.5rem;">
+              <button type="button" class="btn-secondary" style="text-align:left;">+ Gestión Financiera para Líderes TI</button>
+              <button type="button" class="btn-secondary" style="text-align:left;">+ Inglés Ejecutivo B2/C1</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PANTALLA 3: CAMBIO DE SECTOR Y PRIVACIDAD
+         ===================================================== -->
+    <section id="vista-3" class="view-section" hidden>
+      <div class="segment-banner">
+        <span><strong>Segmento 3:</strong> Personas interesadas en cambiar de sector laboral</span>
+        <span class="ai-badge">IA activa: Mapeo de habilidades y autocompletado</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Explorar otros sectores con tus habilidades y gestionar privacidad</h1>
+        <p>Identifica roles compatibles en nuevas industrias, revisa formularios prellenados desde tu CV y controla quién accede a tus datos.</p>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label for="sector-select">Explorar Sector Destino</label>
+          <select id="sector-select" onchange="cambiarSector()">
+            <option value="Minería" selected>Sector: Minería</option>
+            <option value="Tecnología">Sector: Tecnología</option>
+            <option value="Energía">Sector: Energía</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="hab-toggle">Filtrar por mis habilidades actuales</label>
+          <button type="button" id="hab-toggle" class="btn-primary" onclick="toggleHabilidades()">
+            Mis habilidades: [Activo ✓]
+          </button>
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <article class="job-card">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h2 class="job-title" id="rol-titulo">Analista de Logística y Operaciones – Minería</h2>
+                  <p class="company-name">Compañía Minera del Sur · Arequipa / Híbrido</p>
+                </div>
+                <span class="tag tag-match">86% compatible</span>
+              </div>
+              <p style="margin-top:0.6rem; font-size:0.9rem;">
+                <strong>Habilidades transferibles detectadas:</strong> Gestión de inventarios, Excel avanzado y coordinación con proveedores.
+              </p>
+            </div>
+            <div class="tags-row">
+              <span class="tag" id="tag-sector">Sector: Minería</span>
+              <span class="tag">Reconversión asistida</span>
+            </div>
+          </article>
+
+          <div class="panel-box">
+            <h2>
+              <span>Formulario de postulación rápida</span>
+              <span class="ai-badge">Llenado automático por IA</span>
+            </h2>
+            <form onsubmit="confirmarEnvio(event)">
+              <div class="form-field">
+                <label for="inp-nombre">
+                  <span>Nombre completo</span>
+                  <button type="button" class="btn-ghost" onclick="habilitarEdicion('inp-nombre')">✎ Editar</button>
+                </label>
+                <input id="inp-nombre" type="text" value="Arturo Mendoza" readonly>
+              </div>
+
+              <div class="form-field">
+                <label for="inp-hab">
+                  <span>Habilidades transferibles</span>
+                  <button type="button" class="btn-ghost" onclick="habilitarEdicion('inp-hab')">✎ Editar</button>
+                </label>
+                <input id="inp-hab" type="text" value="Gestión operativa, Excel, Atención a clientes" readonly>
+              </div>
+
+              <div class="form-field">
+                <label for="inp-exp">
+                  <span>Experiencia</span>
+                  <button type="button" class="btn-ghost" onclick="habilitarEdicion('inp-exp')">✎ Editar</button>
+                </label>
+                <input id="inp-exp" type="text" value="2 años" readonly>
+              </div>
+
+              <button type="submit" class="btn-primary">Confirmar y enviar postulación</button>
+              <p id="form-feedback" role="status" class="status-banner" hidden></p>
+            </form>
+          </div>
+        </div>
+
+        <aside class="panel-box">
+          <h2><span>Mi Perfil · Privacidad y acceso</span></h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.75rem;">
+            Configura qué información compartes y autoriza el uso de IA sobre tu CV.
+          </p>
+
+          <div class="privacy-row">
+            <div>
+              <strong>Mostrar mis datos personales</strong>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Visible solo para empresas verificadas.</p>
+            </div>
+            <input type="checkbox" class="switch-toggle" checked aria-label="Mostrar mis datos personales" onchange="actualizarPrivacidad()">
+          </div>
+
+          <div class="privacy-row">
+            <div>
+              <strong>Compartir mi CV</strong>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Permite descargar tus certificados y CV.</p>
+            </div>
+            <input type="checkbox" class="switch-toggle" checked aria-label="Compartir mi CV" onchange="actualizarPrivacidad()">
+          </div>
+
+          <div class="privacy-row" style="border-bottom:none;">
+            <div>
+              <strong>Permitir a la IA usar mi CV</strong>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Autoriza autocompletado y búsqueda afín.</p>
+            </div>
+            <input type="checkbox" class="switch-toggle" checked aria-label="Permitir a la IA usar mi CV" onchange="actualizarPrivacidad()">
+          </div>
+
+          <p id="priv-status" role="status" class="status-banner" style="margin-top:0.5rem;">
+            ✓ Preferencias de privacidad bajo tu control.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function cambiarVista(idVista, boton) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.hidden = true);
+      document.getElementById(idVista).hidden = false;
+      document.querySelectorAll(".nav-tab").forEach(tab => tab.classList.remove("active"));
+      boton.classList.add("active");
+    }
+
+    function toggleTooltip(id) {
+      const el = document.getElementById(id);
+      el.hidden = !el.hidden;
+    }
+
+    function verOriginal(id, textoOriginal) {
+      const p = document.getElementById(id).querySelector("p");
+      p.innerHTML = "<strong>Texto original:</strong> " + textoOriginal;
+    }
+
+    function toggleGuardar(btn, titulo) {
+      const guardado = btn.classList.toggle("saved");
+      btn.textContent = guardado ? "♥" : "♡";
+      const banner = document.getElementById("alerta-estado");
+      banner.hidden = false;
+      banner.textContent = guardado
+        ? `✓ "${titulo}" guardado. Alerta de fecha límite activada (48h antes del cierre).`
+        : `Oferta "${titulo}" retirada de guardados.`;
+    }
+
+    function filtrarOfertas() {
+      const exp = document.getElementById("f-exp").value;
+      const ubi = document.getElementById("f-ubi").value;
+      document.querySelectorAll(".job-card[data-exp]").forEach(card => {
+        const matchExp = exp === "todas" || card.dataset.exp === exp;
+        const matchUbi = ubi === "todas" || card.dataset.ubi === ubi;
+        card.style.display = (matchExp && matchUbi) ? "flex" : "none";
+      });
+    }
+
+    function mostrarCriterioIA() {
+      document.getElementById("explicacion-ia").innerHTML =
+        "<strong>Criterio IA:</strong> 7 de cada 10 ofertas guardadas por ti exigen analítica de producto.";
+    }
+
+    function descartarRec(id) {
+      document.getElementById(id).innerHTML =
+        "<p style='font-size:0.86rem; color:var(--text-muted);'>Recomendación descartada por el usuario.</p>";
+    }
+
+    function alternarComparador() {
+      const tabla = document.getElementById("tabla-comparativa");
+      tabla.hidden = !tabla.hidden;
+    }
+
+    let habilidadesActivas = true;
+    function toggleHabilidades() {
+      habilidadesActivas = !habilidadesActivas;
+      const btn = document.getElementById("hab-toggle");
+      btn.textContent = habilidadesActivas ? "Mis habilidades: [Activo ✓]" : "Mis habilidades: [Inactivo]";
+      btn.className = habilidadesActivas ? "btn-primary" : "btn-secondary";
+    }
+
+    function cambiarSector() {
+      const sector = document.getElementById("sector-select").value;
+      document.getElementById("tag-sector").textContent = "Sector: " + sector;
+      document.getElementById("rol-titulo").textContent = `Analista de Logística y Operaciones – ${sector}`;
+    }
+
+    function habilitarEdicion(inputId) {
+      const input = document.getElementById(inputId);
+      input.removeAttribute("readonly");
+      input.focus();
+    }
+
+    function confirmarEnvio(e) {
+      e.preventDefault();
+      const fb = document.getElementById("form-feedback");
+      fb.hidden = false;
+      fb.textContent = "✓ Postulación confirmada y enviada con tus datos verificados.";
+    }
+
+    function actualizarPrivacidad() {
+      document.getElementById("priv-status").textContent = "✓ Permisos de acceso actualizados.";
+    }
+  </script>
+</body>
+</html>
